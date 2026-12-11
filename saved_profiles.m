@@ -23,6 +23,11 @@ function [all_profiles,profile_names] = saved_profiles()
 %   ([all_profiles, profile_names] = saved_profiles_local()) and builds
 %   its profiles exactly as the sections below do.
 %
+%   USER PROFILES. Each member of the group keeps their own profiles in
+%   profiles/profiles_<user>.m (synced to every lab computer, gitignored).
+%   They are listed LAST, after the profiles in this file. Start from
+%   profiles/template_profiles.m; profiles/README.md has the rules.
+%
 %   PROFILE FIELDS
 %     primary_var         Parameter swept along the x-axis. Must be a
 %                         TOP-LEVEL field. Do not also set it in a config:
@@ -221,5 +226,15 @@ p.line_colors = [p.line_colors; p.line_colors];
 % Register the profile.
 all_profiles = [all_profiles p];
 profile_names = [profile_names profile_name];
+
+%% ===== USER PROFILES (profiles/profiles_<user>.m, one file per user) =====
+% Every user's own file in the synced profiles/ folder, listed last so the
+% profiles above keep their positions. A broken file or a name already
+% used above is skipped with a warning (load_user_profiles).
+
+% Append each user's profiles under names not yet taken.
+[up, un] = load_user_profiles([], string(profile_names));
+all_profiles = [all_profiles up];
+profile_names = [profile_names un];
 
 end

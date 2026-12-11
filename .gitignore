@@ -146,6 +146,16 @@ mysql_local.json
 #     lists them first when the file exists; the public repo ships without it. ---
 saved_profiles_local.m
 
+# --- Lab git state (lab_git.m): synced between lab computers, never committed ---
+LAB_GIT.json
+LAB_GIT.json.tmp
+LAB_GIT.lock
+LAB_GIT.lock.tmp
+
+# --- Per-user profile files (2026-11-05, user decision: one file per user). Synced between
+#     lab computers, never published; the folder's README.md and template_profiles.m ship. ---
+profiles/profiles_*.m
+
 # --- Internal audit records (physics audits of in-development code) ---
 audits/
 

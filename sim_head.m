@@ -793,6 +793,12 @@ if ~skip_simulations
         % the point's own target.
         goal_frames = min(current_frames, target_frames);
         if any(prior_frames(:) < goal_frames(:))
+            % Only one account may simulate on this computer at a time; released when sim_head returns
+            if ~exist('acct_release', 'var')
+                acct_lock = account_lock();
+                acct_release = onCleanup(@() account_lock("release", acct_lock));
+            end
+
             if use_parallel
                 if ~pool_ready
                     if isempty(gcp('nocreate'))

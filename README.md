@@ -20,6 +20,7 @@ and ODDM, and the same three with LDPC-coded variants.
 - [Defining profiles](#defining-profiles)
 - [Adding your own simulation script](#adding-your-own-simulation-script)
 - [Results storage](#results-storage)
+- [Lab setup: several computers, one shared folder](#lab-setup-several-computers-one-shared-folder)
 - [What is included](#what-is-included)
 - [Project structure](#project-structure)
 - [Tests](#tests)
@@ -173,6 +174,12 @@ which is gitignored. It has the same signature
 (`[all_profiles, profile_names] = saved_profiles_local()`), and its
 profiles are listed first.
 
+In a shared lab folder, each user keeps their profiles in their own file,
+`profiles/profiles_<user>.m` (start from `profiles/template_profiles.m`).
+These files are gitignored too, and they are listed last. See
+`profiles/README.md` and
+[Lab setup](#lab-setup-several-computers-one-shared-folder).
+
 ## Adding your own simulation script
 
 A simulation script is a function that simulates a number of frames for one
@@ -260,7 +267,173 @@ store the computer knows about.
   `db_sources.json`. Each one writes to its own store, and figures merge
   all reachable stores by parameter hash. A store can be MySQL (with
   `host`, `dbname`, `table`) or a file store in a synced folder. Each entry
-  needs a distinct `lane_base`.
+  needs a distinct `lane_base`. For a lab of computers sharing one folder,
+  follow [Lab setup](#lab-setup-several-computers-one-shared-folder).
+
+## Lab setup: several computers, one shared folder
+
+In a lab, every computer works in one shared copy of this folder, kept in
+step by [Syncthing](https://syncthing.net) (or a similar folder-sync tool).
+Any lab computer can bring in GitHub's latest code, or publish the shared
+folder's changes to GitHub, with `lab_git`, and every computer receives the
+result. Each computer stores its results in its own folder,
+`Results/<COMPUTER>/`. Every computer sees every folder, so figures combine
+the results of the whole lab. Each user keeps their profiles in their own
+file, `profiles/profiles_<user>.m`.
+
+### Git in a shared folder: use `lab_git`, not `git`
+
+Each computer keeps its own `.git` folder. Syncing `.git` between computers
+can corrupt the repository, so `.stglobalignore` excludes it. The synced file
+`LAB_GIT.json` records the GitHub commit the shared files are at. `lab_git`
+first points this computer's git at that commit, without changing any file,
+and then runs the operation. Run it in MATLAB from the project folder, on
+any lab computer:
+
+```matlab
+lab_git("status")                  % changes in the shared folder; what GitHub has that it lacks
+lab_git("pull")                    % bring GitHub's latest code to every computer
+lab_git("push", "What changed")    % commit the shared folder's changes and push them to GitHub
+```
+
+- `push` lists what it will commit and asks before committing. It commits the
+  submodule first, then the project. If GitHub has newer commits, it rebases
+  onto them. On a conflict it stops without pushing.
+- `pull` refuses while the shared folder has uncommitted changes. Push them
+  first, or discard them.
+- Only one computer can run `lab_git` at a time (`LAB_GIT.lock`). Another
+  computer only sees the lock once Syncthing has synced it, so wait for one
+  pull or push to finish before starting another.
+- Don't run plain `git pull` or `git commit` in the shared folder. If you do,
+  that computer's git and the other computers' git no longer agree on which
+  commit the shared files are at. To recover, run `lab_git("push", ...)`
+  from that computer.
+- `push` needs a GitHub sign-in on that computer, which Git for Windows
+  provides through its credential manager. A running simulation keeps the
+  code it started with until it restarts.
+
+### 1. Install, on every computer
+
+- [ ] MATLAB R2024b or later, with the toolboxes listed in
+      [Requirements](#requirements).
+- [ ] Syncthing, running all the time: as a Windows service, or started at
+      sign-in by the account the lab uses.
+- [ ] The project folder, from a clone (step 2 below) or from Syncthing's
+      first sync. Put it where every account that will run MATLAB can write,
+      e.g. `C:\Lab\Common_Wireless_Simulator`, not inside one user's profile.
+
+### 2. The first computer
+
+1. Clone the repository with its submodule:
+
+   ```bash
+   git clone --recurse-submodules https://github.com/JRW-lab/Common_Wireless_Simulator.git
+   ```
+
+2. In Syncthing, share this folder with every lab computer. Use the same
+   folder ID on every computer.
+3. Create a `.stignore` file in the folder containing just this line:
+
+   ```
+   #include .stglobalignore
+   ```
+
+   `.stglobalignore` ships with the project and lists everything that must
+   not sync. Syncthing never syncs `.stignore` itself, so each computer needs
+   this one line once. After that, edits to `.stglobalignore` reach every
+   computer.
+4. In MATLAB, run `lab_git("status")` once to record the shared folder's
+   commit. From then on, update the lab with `lab_git` from any computer (see
+   above).
+
+### 3. Each lab computer
+
+1. If technical staff already cloned the repository, keep that folder.
+   Otherwise create an empty one. Then accept the shared folder in
+   Syncthing, pointing it at that folder.
+2. Before the first sync finishes, create the same one-line `.stignore`
+   (`#include .stglobalignore`). Without it, this computer's `.git` folder
+   would sync over the first computer's.
+3. If `launch_gui` was already run on this computer before it joined the
+   shared folder, delete its `db_sources.json`, ideally before step 1, so it
+   never syncs over the shared one. That file registered the
+   computer on its own, and every such file uses the same `lane_base`. Keep
+   its `Results/<COMPUTER>/` folder.
+4. Wait for the first sync to finish (Syncthing shows "Up to Date").
+
+### 4. Register each computer (once per computer, on any computer)
+
+The shared `db_sources.json` lists every computer that stores results. Start
+MATLAB on the new computer, change to the project folder and run
+`launch_gui`. If the computer is not listed yet, MATLAB prints the exact line
+to add, for example:
+
+```
+{"name": "lab-07", "role": "machine", "writer": "LAB-07", "lane_base": 3000}
+```
+
+Add that line to the `"sources"` list in `db_sources.json`. You can do this
+on any computer, because the file syncs. Then run `launch_gui` again on the
+new computer. On this run it creates its own `Results/<COMPUTER>/` folder
+and starts storing results there.
+
+- `writer` is the Windows computer name (`getenv('COMPUTERNAME')` in
+  MATLAB). If a computer is renamed or reimaged, set the environment variable
+  `CWS_HOST` to its old name to keep its results folder.
+- Every computer needs a different `lane_base` (1000, 2000, 3000, ...): it
+  keeps the random seeds of different computers apart. The suggested value
+  is the next unused one.
+- Register computers one at a time and let the file sync in between. Two
+  edits at once produce a Syncthing conflict copy
+  (`db_sources.sync-conflict-*.json`). If that happens, merge the entries
+  into `db_sources.json` and delete the copy.
+
+The first lab computer to run `launch_gui` before `db_sources.json` exists
+creates the file with itself as the only entry, with `lane_base` 1000.
+
+### 5. Users and profiles
+
+- Each user copies `profiles/template_profiles.m` to
+  `profiles/profiles_<user>.m`, renames the function inside to match, and
+  edits only that file. All users' profiles appear at the end of the GUI's
+  profile list on every computer. See `profiles/README.md`.
+- Profile names must be unique across the lab, so start them with your
+  initials. A repeated name, or a file with an error, is skipped with a
+  warning and does not affect anyone else.
+- Results are matched by simulation parameters, not by profile or user.
+  Identical configurations from two users therefore share their data, and
+  figures always combine every computer's results.
+- **One account simulates per computer at a time.** Several people may sign
+  in to one computer, and anyone can render figures at any time. But while
+  one account is simulating there (from the GUI or a collector), another
+  account's simulation refuses to start, with a message naming the account
+  that is running. Any number of simulations from the same account may run
+  together. This keeps two accounts' workers from drawing the same random
+  seeds. The check uses `%ProgramData%\CWS\<COMPUTER>\simulating`, a folder
+  every account on the computer shares. A simulation that crashed or was
+  left behind at sign-out is cleared automatically once its MATLAB has
+  exited.
+
+### 6. Check the setup
+
+- [ ] On a lab computer, run a small collection of the first example
+      profile, for example 20 frames.
+- [ ] On another computer, press **Generate Figure** for the same profile.
+      It shows those frames without simulating.
+- [ ] `Results/` contains one folder per computer that has collected, on
+      every computer.
+
+### What is shared and what is not
+
+| Shared (synced) | Each computer's own (`.stglobalignore`) |
+|---|---|
+| Code, `saved_profiles.m`, `profiles/` | `.git` (each computer's own; use `lab_git`) |
+| `Results/<COMPUTER>/` of every computer | `Pre-rendered Lookup Tables/` and channel caches (rebuilt on demand) |
+| `db_sources.json` (the list of computers), `LAB_GIT.json` | live SQLite files (their `.snapshot` syncs instead) |
+| `.stglobalignore` | temporary files, `mysql_local.json`, editor state |
+
+The repository's `.gitignore` keeps `Results/`, `db_sources.json` and the
+users' profile files out of GitHub, but they still sync across the lab.
 
 ## What is included
 
@@ -331,6 +504,8 @@ count. The file needs only a plain `lean` install (no Mathlib).
 Common_Wireless_Simulator/
 ├── launch_gui.m                  Start here: sets paths, first-run storage, opens the GUI
 ├── saved_profiles.m              Profile definitions (+ optional saved_profiles_local.m)
+├── profiles/                     One profile file per user (profiles_<user>.m), plus a template
+├── .stglobalignore               Syncthing ignore rules shared by the lab (Lab setup)
 ├── sim_head.m                    Runs a profile: schedules points, collects, renders
 ├── sim_save.m                    Simulates one point's missing frames and stores them
 ├── cost_head.m                   Back-to-back runtime measurement for the Runtime statistics

@@ -77,7 +77,7 @@ classdef TestConfigMetrics < matlab.unittest.TestCase
 
             % What config_metrics predicts, and what one frame returns
             predicted = config_metrics(p);
-            predicted = sort(predicted(~startsWith(predicted, "Runtime:")));
+            predicted = sort(predicted(~startsWith(predicted, "Runtime:") & ~startsWith(predicted, "PAPR:")));
             m = run_sim_fun(1, p);
             actual = string(fieldnames(m))';
             actual = sort(actual(~startsWith(actual, "t_")));

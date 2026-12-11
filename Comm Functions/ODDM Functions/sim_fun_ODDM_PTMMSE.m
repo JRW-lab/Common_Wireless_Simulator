@@ -98,6 +98,18 @@ if isfield(run_opts,'frame_seed') && ~isempty(run_opts.frame_seed) && ~any(csi_s
         'run_opts.frame_seed is implemented for perfect CSI and SP-LDPC, DD-RELAX, DD-RELAX-L, not "%s".', csi_settings.method);
 end
 
+% The transmitter PA (pa_model) exists for perfect CSI, SP-LDPC, DD-RELAX and DD-RELAX-L only (notes S18).
+if isfield(parameters,'pa_model') && ~any(csi_settings.method == ["none" "SP-LDPC" "DD-RELAX" "DD-RELAX-L"])
+    error("sim_fun_ODDM_PTMMSE:paNotSupported", ...
+        'pa_model is implemented for perfect CSI and SP-LDPC, DD-RELAX, DD-RELAX-L, not "%s".', csi_settings.method);
+end
+
+% The pilot compression correction (pa_pilot_comp) needs the PA and a pilot-based estimator (notes S19).
+if isfield(parameters,'pa_pilot_comp') && (~isfield(parameters,'pa_model') || ~any(csi_settings.method == ["SP-LDPC" "DD-RELAX" "DD-RELAX-L"]))
+    error("sim_fun_ODDM_PTMMSE:paCompNotSupported", ...
+        'pa_pilot_comp needs pa_model and csi_settings.method SP-LDPC, DD-RELAX or DD-RELAX-L.');
+end
+
 % apg_phase_fix is refused for any method not wired to apply it (notes S7).
 if isfield(csi_settings,'apg_phase_fix') && ~isempty(csi_settings.apg_phase_fix) ...
         && logical(csi_settings.apg_phase_fix)
@@ -179,6 +191,15 @@ CP = parameters.CP; T = parameters.T; M = parameters.M; N = parameters.N;
 Q = parameters.Q; alpha = parameters.alpha; shape = parameters.shape;
 Fc = parameters.Fc; vel = parameters.vel; M_ary = parameters.M_ary;
 EbN0 = parameters.EbN0; max_timing_offset = parameters.max_timing_offset;
+
+% Optional transmitter PA on the continuous waveform (pa_model, pa_ibo_db, pa_p), RRC pulse only; absent = linear (notes S18).
+use_pa = isfield(parameters,'pa_model');
+if use_pa
+    pa = struct('model', string(parameters.pa_model), 'ibo_db', parameters.pa_ibo_db, 'p', 0);
+    if isfield(parameters,'pa_p'), pa.p = parameters.pa_p; end
+    pa_geo = struct('M',M,'N',N,'T',T,'alpha',alpha,'Q',Q);
+    if shape ~= "rrc", error("sim_fun_ODDM_PTMMSE:paRrcOnly", 'pa_model needs the RRC pulse (pa_dd.m).'); end
+end
 
 % Refuse a CP frame (notes S8).
 if CP
@@ -290,6 +311,9 @@ if use_zero_pad
 else
     zero_syms = 0;
 end
+
+% PA operating point: no pilot, data on every cell outside the optional guard (notes S18).
+if use_pa, pa_frame = struct('det', sparse(M*N, 1), 'dataIdx', find(~change_map_vert)); end
 
 %% ===== 3. LDPC LAYER =================================================
 % Optional coding layer on the perfect-CSI path, enabled by
@@ -404,7 +428,7 @@ for frame = 1:new_frames
     wr = draw(@randn, sN, syms_per_f, 1);
     wi = draw(@randn, sN, syms_per_f, 1);
     w = sqrt(N0/2) * (wr + 1j*wi);
-    yDD = HDD*xDD + w;
+    if use_pa, yDD = HDD*pa_dd(xDD, pa, pa_geo, pa_frame) + w; else, yDD = HDD*xDD + w; end
 
     % Fingerprints: unit channel draws, first 64 info bits or symbols, unit noise draws (notes S13).
     if ~isempty(sC)

@@ -91,8 +91,8 @@ transform = 2 * (M * N * N * M * N) * c_cmac + (M * N * N) * c_cmac;
 % Gram, once per data block: (O x J)(J x O), plus the colVar scaling.
 gram = Md * (O * J * O) * c_cmac + Md * (J * O) * c_cmac;
 
-% W1 = Es*(Hown'/(Gm + N0 I)): one LU of an O x O matrix plus N solves.
-solve = Md * (O*O*O/3 + N * O * O) * c_cmac;
+% W1 = Es*(Hown'/(Gm + N0 I)): one LU of an O x O matrix plus N solves; O^3/3 floored, as PTMMSEFlops.lean's Nat division.
+solve = Md * (floor(O*O*O/3) + N * O * O) * c_cmac;
 
 % h2 = sum(|Hown|^2,1)
 hnorm = Md * (O * N) * c_abs2;

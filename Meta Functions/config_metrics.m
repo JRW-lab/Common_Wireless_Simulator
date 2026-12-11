@@ -64,6 +64,11 @@ if estimated
     names = [names "Runtime: estimator" "Runtime: Hhat reconstruction" ...
         "Runtime: estimator + Hhat" "Runtime: estimator per call" "Runtime: detector"];
 end
+
+% PAPR entries: papr_head measures the transmit waveform of ODDM PT-MMSE frames (perfect CSI, SP-LDPC, DD-RELAX, DD-RELAX-L)
+if pt && any(method == coded_paths)
+    names = [names "PAPR: median" "PAPR: 99.9th percentile"];
+end
 end
 
 function v = field_or(s, f, d)
