@@ -4,6 +4,7 @@ function [metrics,frame_data] = sim_fun_ODDM_SIC_MMSE(new_frames,parameters)
 % Channel Estimation project per "Iterative MMSE Detection for
 % Orthogonal Time Frequency Space Modulation" (Li, Yuan, Lin) -
 % References/SIC-MMSE.pdf.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % BACKGROUND: gen_HDD_direct.m builds ODDM's channel natively in the
 % delay-Doppler domain (per CP-Free ODDM.pdf Eq 11), via the elementary

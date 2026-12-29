@@ -3,6 +3,7 @@ classdef TestCWSPhysicalAccuracy < matlab.unittest.TestCase
     % wireless-theory behavior referenced in the project papers:
     %   - ODDM / OTFS / OFDM doubly-selective papers (Zhou 2015, Wu & Xiao 2007,
     %     Wu & Zheng 2011, Pan 2024 CMC-MMSE, Tong 2024 ODDM, Li 2022 iterative MMSE)
+    % Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
     %
     % Checks (run at reduced size for speed, statistically meaningful frames):
     %   1. No NaN/Inf in any metric.

@@ -2,6 +2,7 @@ classdef TestFrameworkEdgeCases < matlab.unittest.TestCase
     % THOROUGH edge-case validation of the shared adaptive-convergence
     % framework functions: build_metrics_aux, merge_metrics_aux,
     % check_stability, write_frame_log.
+    % Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 
     % =========================================================
 
