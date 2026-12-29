@@ -180,3 +180,8 @@ References/SAGEFlops.lean
 References/DTMUSICOrdFlops.lean
 References/DDRelaxFlops.lean
 References/README.md
+
+# claude_work/ : Claude's working files, moved out of the project (W3, 2026-12-28); not published.
+claude_work/
+# MOVED.md : pointers left where files were moved from (root and Comm Functions/ODDM Functions/).
+MOVED.md
