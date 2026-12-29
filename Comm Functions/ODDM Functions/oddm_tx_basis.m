@@ -1,5 +1,6 @@
 function [B, nt, dt] = oddm_tx_basis(geo, RES)
 %ODDM_TX_BASIS  Sparse map from a DD frame to the continuous CP-free ODDM transmit waveform.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [B, nt, dt] = oddm_tx_basis(geo)
 %   [B, nt, dt] = oddm_tx_basis(geo, RES)

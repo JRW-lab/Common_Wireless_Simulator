@@ -1,5 +1,6 @@
 function lk = account_lock(action, lk)
 %ACCOUNT_LOCK  Allow only one user account at a time to simulate on this computer.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   lk = account_lock()            take the lock for this MATLAB process
 %   account_lock("release", lk)    give it back (also done when lk's owner exits)

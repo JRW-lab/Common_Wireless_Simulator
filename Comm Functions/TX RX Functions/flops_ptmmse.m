@@ -1,5 +1,6 @@
 function out = flops_ptmmse(P, varargin)
 % FLOPS_PTMMSE Analytic per-call FLOP count for equalizer_ptmmse.m.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   out = flops_ptmmse(P)
 %   out = flops_ptmmse(P, 'Md', md, 'Jblocks', jb, 'N_iters', ni, 'Calls', nc)

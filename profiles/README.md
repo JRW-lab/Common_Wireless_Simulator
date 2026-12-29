@@ -1,5 +1,7 @@
 # User profiles
 
+Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
+
 Each member of the group keeps their simulation profiles in one file in this
 folder, `profiles_<user>.m`. The folder is synced to every lab computer, so
 everyone can see, collect and render everyone's profiles. `saved_profiles.m`

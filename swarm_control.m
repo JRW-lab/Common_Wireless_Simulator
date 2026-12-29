@@ -1,5 +1,6 @@
 function out = swarm_control(action, varargin)
 % SWARM_CONTROL  Start, inspect or stop a worker swarm on this computer (the GUI's Worker swarm option).
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   info = swarm_control("plan",   profile_name, n_workers)
 %   out  = swarm_control("start",  profile_name, n_workers, opts)

@@ -1,5 +1,6 @@
 function C = ldpc_frame_setup(parameters, nDataBits, default_N)
 %LDPC_FRAME_SETUP  The LDPC layer of one frame for the MMSE sim functions.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   C = ldpc_frame_setup(parameters, nDataBits, default_N)
 %

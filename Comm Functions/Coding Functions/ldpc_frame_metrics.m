@@ -1,5 +1,6 @@
 function metrics = ldpc_frame_metrics(metrics, C, info_err, cw_err, conv, frame_duration, bandwidth_hz)
 %LDPC_FRAME_METRICS  The coded metrics of a batch, as the PT-MMSE path reports them.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   metrics = ldpc_frame_metrics(metrics, C, info_err, cw_err, conv, frame_duration, bandwidth_hz)
 %

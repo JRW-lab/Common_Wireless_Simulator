@@ -6,6 +6,7 @@ function [x_hat,iters] = equalizer_CMC_MMSE_native(y,H,M,N,L1,L2,Es,N0,S_alphabe
 % built as an independent cross-check against equalizer_CMC_MMSE_AWGN.m
 % (see that file's own header) after this project's earlier, provenance-
 % based dismissal of it turned out not to hold up under a real audit.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % SUPERSEDED IN PRODUCTION (2026-09-14): equalizer_CMC_MMSE_AWGN.m was
 % fixed (missing known-layer handling - see its own header) and then

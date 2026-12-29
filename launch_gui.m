@@ -1,5 +1,6 @@
 % Launches the shared Wireless Simulator GUI (Common-Wireless-Infrastructure/WirelessSimulator.m)
 % for this project. Run this instead of opening an .mlapp file.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % ---------------------------------------------------------------------
 % WHY THIS DOES MORE THAN ONE addpath NOW (2026-09-21).

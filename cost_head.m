@@ -2,6 +2,7 @@ function result = cost_head(settings)
 %COST_HEAD  Measure what a profile's points COST, as opposed to how well
 %they perform. The GUI calls this instead of sim_head whenever a cost
 %statistic is selected.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   result = cost_head(settings)
 %

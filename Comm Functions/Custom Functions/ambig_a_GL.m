@@ -1,6 +1,7 @@
 function Aa = ambig_a_GL(t,f,N,Ts,shape,alpha,Q,npts)
 % Elementary-pulse ambiguity function A_a(t,f), computed via kink-split
 % Gauss-Legendre quadrature instead of a Riemann sum.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % Implements Eq. (13) of References/CP-Free ODDM.pdf:
 %   A_a(t,f) = integral_{-inf}^{inf} a*(tau-t) a(tau) exp(-j2*pi*f*(tau-t)) dtau

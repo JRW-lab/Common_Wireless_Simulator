@@ -1,5 +1,6 @@
 function made = local_store_setup()
 %LOCAL_STORE_SETUP  Give a fresh clone, or a new lab computer, a results store that needs no setup.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   made = local_store_setup()
 %

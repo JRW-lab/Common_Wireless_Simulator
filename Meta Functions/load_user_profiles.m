@@ -1,5 +1,6 @@
 function [all_profiles, profile_names, owners] = load_user_profiles(folder, taken)
 %LOAD_USER_PROFILES  Profiles from every user's own file in the shared profiles/ folder.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [all_profiles, profile_names, owners] = load_user_profiles()
 %   [...] = load_user_profiles(folder, taken)

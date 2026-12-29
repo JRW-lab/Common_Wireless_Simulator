@@ -1,5 +1,6 @@
 function [uhat, niter, ok, appLlr] = ldpc_decode_manual(Lc, llr, max_iters, alpha)
 %LDPC_DECODE_MANUAL  Normalized min-sum belief-propagation LDPC decoding.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %   HAND-CODED, no Communications Toolbox (2026-09-29 user direction).
 %
 %   [uhat, niter, ok] = ldpc_decode_manual(Lc, llr, max_iters, alpha)

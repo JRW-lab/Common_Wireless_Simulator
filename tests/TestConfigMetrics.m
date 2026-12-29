@@ -1,6 +1,7 @@
 classdef TestConfigMetrics < matlab.unittest.TestCase
     % Checks config_metrics.m, which decides the GUI's Statistic dropdown,
     % against what each shipped simulation path really returns.
+    % Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
     %
     % One frame of each path is run through run_sim_fun (the dispatch that
     % collection uses). The metric fields it returns, without the t_*

@@ -1,5 +1,6 @@
 function names = profile_metrics(profile)
 %PROFILE_METRICS  The figure statistics at least one config of a profile records.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   names = profile_metrics(profile)
 %

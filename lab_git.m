@@ -1,5 +1,6 @@
 function lab_git(action, message, confirm)
 %LAB_GIT  Update the lab's shared copy of the project from GitHub, or publish it to GitHub, from any lab computer.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   lab_git("status")             what this shared folder has changed, and what GitHub has that it lacks
 %   lab_git("pull")               bring GitHub's latest code into the shared folder (all computers)

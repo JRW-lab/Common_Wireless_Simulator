@@ -1,5 +1,6 @@
 function ls = resolve_ldpc_settings(parameters, default_N)
 % RESOLVE_LDPC_SETTINGS The one definition of a config's LDPC setup.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   ls = resolve_ldpc_settings(parameters)
 %   ls = resolve_ldpc_settings(parameters, default_N)

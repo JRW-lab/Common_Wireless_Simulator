@@ -1,6 +1,7 @@
 function [x_hat,iters,t_RXiter,t_RXfull,x_soft,sigma_post2] = equalizer_ptmmse(y_tilde,H_tilde,N,M,L1,L2,Es,N0,S,N_iters,known_mask,known_x,add_offset,offset_var)
 %EQUALIZER_PTMMSE  Partitioned time-domain MMSE (PT-MMSE) detector for
 %   CP-free ODDM.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [x_hat, iters, t_RXiter, t_RXfull, x_soft, sigma_post2] = equalizer_ptmmse( ...
 %       y_tilde, H_tilde, N, M, L1, L2, Es, N0, S, N_iters, known_mask, known_x, ...

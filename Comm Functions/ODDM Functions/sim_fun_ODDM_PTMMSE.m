@@ -2,6 +2,7 @@ function [metrics,frame_data] = sim_fun_ODDM_PTMMSE(new_frames,parameters,run_op
 %SIM_FUN_ODDM_PTMMSE  CP-free ODDM with the partitioned time-domain MMSE
 %   (PT-MMSE) detector: the perfect-CSI reference, and the dispatcher for
 %   the estimated-CSI methods that share that detector.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [metrics, frame_data] = sim_fun_ODDM_PTMMSE(new_frames, parameters)
 %   [metrics, frame_data] = sim_fun_ODDM_PTMMSE(new_frames, parameters, run_opts)

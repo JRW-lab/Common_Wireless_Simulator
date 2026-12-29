@@ -1,5 +1,6 @@
 function ctx = ldpc_encode_sp(Lc, u, sp)
 %LDPC_ENCODE_SP  Encode with shortening and puncturing applied.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   ctx = ldpc_encode_sp(Lc, u, sp) takes (sp.Kx x numCW) information bits,
 %   pads them with sp.s leading ZEROS (the shortened bits, known to both

@@ -1,5 +1,6 @@
 function [tau_eff, P_true] = timing_offset_channel(tau_true, P, max_timing_offset)
 %TIMING_OFFSET_CHANNEL  Path delays and delay support of the true channel seen through a receiver timing offset.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [tau_eff, P_true] = timing_offset_channel(tau_true, P, max_timing_offset)
 %

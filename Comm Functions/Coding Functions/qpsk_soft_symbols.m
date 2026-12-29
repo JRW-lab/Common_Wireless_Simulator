@@ -2,6 +2,7 @@ function [llrBits, xbar] = qpsk_soft_symbols(x_soft, sigma_post2, Es)
 %QPSK_SOFT_SYMBOLS  Gray-mapped-QPSK per-bit LLRs and a-posteriori-mean
 %   soft symbols from equalizer_ptmmse.m's unbiased soft DD estimate
 %   x_soft and its residual complex noise variance sigma_post2.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   Extracted 2026-09-29 from sim_fun_ODDM_DDRELAXSI_PTMMSE.m's original
 %   local `soft_symbols` helper (see that file's "SOFT CANCELLATION"

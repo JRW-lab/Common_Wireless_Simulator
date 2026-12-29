@@ -1,5 +1,6 @@
 function stage = metric_stage(parameters, metric)
 %METRIC_STAGE  How far into a frame a point must run to measure a metric.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   stage = metric_stage(parameters, metric)
 %

@@ -1,5 +1,6 @@
 function Lc = ldpc_construct(N, rate, colWeight, seed, method)
 %LDPC_CONSTRUCT  Build a regular LDPC code with a staircase parity part.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   Lc = ldpc_construct(N, rate, colWeight, seed, method)
 %

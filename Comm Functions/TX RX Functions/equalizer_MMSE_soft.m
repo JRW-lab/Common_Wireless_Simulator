@@ -1,5 +1,6 @@
 function [x_hat, z, nu, t_RX] = equalizer_MMSE_soft(y, H, Es, N0)
 %EQUALIZER_MMSE_SOFT  Linear MMSE detection with per-symbol soft output.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [x_hat, z, nu, t_RX] = equalizer_MMSE_soft(y, H, Es, N0)
 %

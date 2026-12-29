@@ -4,6 +4,7 @@ classdef TestLdpcMMSE < matlab.unittest.TestCase
     % that a coded frame decodes cleanly at high Eb/N0 and refuses a code
     % length that does not fit the frame. Run from the project root:
     %     results = runtests('tests/TestLdpcMMSE.m')
+    % Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 
     properties (TestParameter)
         sys = {"OFDM", "OTFS", "ODDM"}

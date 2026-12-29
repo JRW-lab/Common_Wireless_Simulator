@@ -2,6 +2,7 @@ function c = ldpc_encode_manual(Lc, u)
 %LDPC_ENCODE_MANUAL  Systematic LDPC encoding via staircase back-
 %   substitution -- O(N) per codeword, no matrix inversion. HAND-CODED,
 %   no Communications Toolbox (2026-09-29 user direction).
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   c = ldpc_encode_manual(Lc, u)
 %     Lc  code struct from ldpc_construct.m

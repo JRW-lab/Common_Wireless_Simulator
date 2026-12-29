@@ -1,5 +1,6 @@
 function [all_profiles, profile_names] = template_profiles()
 %TEMPLATE_PROFILES  Starting point for your own profile file.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [all_profiles, profile_names] = profiles_<user>()
 %

@@ -1,5 +1,6 @@
 function names = config_metrics(parameters)
 %CONFIG_METRICS  The figure statistics one config's simulation records.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   names = config_metrics(parameters)
 %

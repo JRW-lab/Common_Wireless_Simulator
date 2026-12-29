@@ -1,5 +1,6 @@
 function llr = symbol_llr(z, nu, Sc, labels)
 %SYMBOL_LLR  Exact per-bit LLRs of any labelled constellation in Gaussian noise.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   llr = symbol_llr(z, nu, Sc, labels)
 %

@@ -1,5 +1,6 @@
 function [uhat, niter, ok, appLlr] = ldpc_decode_sp(Lc, llrTx, sp, max_iters, alpha)
 %LDPC_DECODE_SP  Decode a shortened+punctured codeword on the mother code.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   Rebuilds the full N-length LLR vector the mother code expects:
 %     shortened information bits -> +LLR_KNOWN (certain ZERO; the decoder's

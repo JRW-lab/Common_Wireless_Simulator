@@ -6,6 +6,7 @@ function I = kink_split_integral(fun, a, b, kinks, n)
 % the slow, first-order convergence a naive Riemann sum or a single global
 % Gauss-Legendre application would have across a kink (a discontinuity in
 % value or derivative, e.g. a pulse's truncation edge).
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % fun must accept a column vector of evaluation points and return a column
 % vector of the same size (vectorized).

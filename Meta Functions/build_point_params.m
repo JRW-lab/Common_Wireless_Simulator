@@ -1,6 +1,7 @@
 function [parameters, paramHash, is_real] = build_point_params(prof, primary_val, config_idx, secondary_val)
 %BUILD_POINT_PARAMS  The ONE definition of "what parameter struct does this
 %test point have, and therefore what is its param_hash".
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [parameters, paramHash, is_real] = build_point_params(prof, primary_val, config_idx)
 %   [parameters, paramHash, is_real] = build_point_params(prof, primary_val, config_idx, secondary_val)

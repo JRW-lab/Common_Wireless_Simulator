@@ -1,6 +1,7 @@
 function sp = ldpc_shorten_puncture(Lc, targetLen)
 %LDPC_SHORTEN_PUNCTURE  Shorten AND puncture one mother code to a target
 %   transmitted length while HOLDING THE RATE CONSTANT.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   sp = ldpc_shorten_puncture(Lc, targetLen) returns a struct describing
 %   how to map Lc (an (N,K) mother code) onto a transmitted block of

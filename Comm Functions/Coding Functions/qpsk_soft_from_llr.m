@@ -2,6 +2,7 @@ function [xbar, resid_var] = qpsk_soft_from_llr(llrBits, Es)
 %QPSK_SOFT_FROM_LLR  Soft QPSK symbol means and residual variances from
 %   per-bit LLRs. The inverse direction of qpsk_soft_symbols.m, which
 %   goes observation -> LLRs; this goes LLRs -> symbol estimates.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   Added 2026-10-05 for turbo equalisation, where the DECODER's
 %   extrinsic LLRs (not the equaliser's observation) drive the soft

@@ -11,6 +11,7 @@ function [metrics,frame_data] = sim_fun_ODDM_CMC_MMSE(new_frames,parameters)
 % still-open v=500/high-EbN0 gap that equalizer_SIC_MMSE.m (adapted from
 % a DIFFERENT paper, SIC-MMSE.pdf/OTFS) leaves unexplained -- see
 % notes/AMBIGUITY_TABLE_AUDIT.md.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 % KEY SIMPLIFICATION vs sim_fun_ODDM_SIC_MMSE.m: equalizer_CMC_MMSE.m
 % operates DIRECTLY on gen_HDD_direct.m's native (delay-major) output --

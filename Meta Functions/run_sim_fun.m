@@ -1,6 +1,7 @@
 function [metrics, frame_data] = run_sim_fun(new_frames, parameters, run_opts)
 %RUN_SIM_FUN  Run new_frames frames of the simulation function that a
 %point's parameters select. The single definition of that choice.
+% Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [metrics, frame_data] = run_sim_fun(new_frames, parameters)
 %   [metrics, frame_data] = run_sim_fun(new_frames, parameters, run_opts)

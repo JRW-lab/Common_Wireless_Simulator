@@ -1,5 +1,6 @@
 function result = papr_head(settings)
 %PAPR_HEAD  Measure, or render the newest measurement of, the transmit PAPR of every point of a profile. The GUI calls this instead of sim_head when a "PAPR: ..." statistic is selected.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   result = papr_head(settings)
 %

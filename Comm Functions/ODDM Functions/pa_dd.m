@@ -1,5 +1,6 @@
 function [Xpa, st, x, xpa] = pa_dd(X, pa, geo, frame)
 %PA_DD  Pass DD-domain ODDM frames through a memoryless power amplifier on the continuous waveform and project back.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [Xpa, st] = pa_dd(X, pa, geo, frame)
 %   [Xpa, st, x, xpa] = pa_dd(X, pa, geo, frame)

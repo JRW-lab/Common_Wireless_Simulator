@@ -1,5 +1,6 @@
 function [info_err, cw_err, conv] = ldpc_frame_decode(C, llr, u)
 %LDPC_FRAME_DECODE  De-interleave a frame's bit LLRs, decode, count errors.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [info_err, cw_err, conv] = ldpc_frame_decode(C, llr, u)
 %

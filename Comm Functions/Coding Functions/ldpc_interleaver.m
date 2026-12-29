@@ -1,6 +1,7 @@
 function [perm, invperm] = ldpc_interleaver(nBits, seed)
 %LDPC_INTERLEAVER  Deterministic bit permutation spreading a frame's
 %   coded bits across all of its codewords.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   [perm, invperm] = ldpc_interleaver(nBits)        % seed 20261005
 %   [perm, invperm] = ldpc_interleaver(nBits, seed)

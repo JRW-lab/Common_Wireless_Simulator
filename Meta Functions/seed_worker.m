@@ -1,5 +1,6 @@
 function s = seed_worker(nonce)
 %SEED_WORKER  Give the calling parallel worker its own random stream.
+%   Created by: Claude (AI assistant) | Validated by user: no (marked 2026-12-29; code-only md5 in claude_work/MARKERS_README.md)
 %
 %   s = seed_worker(nonce)
 %
